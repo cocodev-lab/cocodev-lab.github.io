@@ -18,7 +18,7 @@
   }
 }
 
-.content-page, .research-page { @include publication-list-styles; }
+.content-page, .research-page, .resources-catalogue .resource-citation { @include publication-list-styles; }
 .content-page > p:first-child { margin-top: 0; }
 
 .greedy-nav .visible-links a[aria-current="page"]::before { transform: scaleX(1); }

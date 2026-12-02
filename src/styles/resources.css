@@ -1,0 +1,109 @@
+.resources-page #main.site-layout {
+  max-width: 54rem;
+  margin-top: clamp(1.6rem, 4vw, 3rem);
+}
+
+.resources-page #page-title {
+  margin: 0 0 0.55rem;
+  font-size: clamp(1.9rem, 3.3vw, 2.45rem);
+  line-height: 1.05;
+  text-align: left;
+}
+
+.resources-page .resources-intro {
+  max-width: 60ch;
+  margin: 0 0 clamp(1.2rem, 2.5vw, 1.8rem);
+  color: #43515d;
+  line-height: 1.55;
+}
+
+.resources-catalogue {
+  --resource-ink: #222831;
+  --resource-muted: #43515d;
+  --resource-link: #005a8d;
+  --resource-line: #c8dae7;
+  --resource-gap: clamp(0.8rem, 2vw, 1.15rem);
+  display: grid;
+  gap: var(--resource-gap);
+}
+
+.resources-catalogue .resource-card {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: 0.7rem;
+  padding: clamp(1rem, 2.6vw, 1.6rem);
+  border: 1px solid var(--resource-line);
+  border-radius: 0.65rem;
+  background: linear-gradient(115deg, #f8fbfd, #edf6fb);
+  box-shadow: 0 3px 12px rgb(34 40 49 / 4%);
+}
+
+.resources-catalogue .resource-card h2 {
+  margin: 0;
+  color: var(--resource-ink);
+  font-size: clamp(1.3rem, 2.4vw, 1.65rem);
+  line-height: 1.25;
+}
+
+.resources-catalogue .resource-card h2 span {
+  font-size: 0.76em;
+  font-weight: 550;
+}
+
+.resources-catalogue .resource-summary,
+.resources-catalogue .resource-status {
+  margin: 0;
+  color: var(--resource-muted);
+  line-height: 1.5;
+}
+
+.resources-catalogue .resource-status {
+  font-size: 0.875rem;
+  font-weight: 650;
+}
+
+.resources-catalogue .resource-companions {
+  display: grid;
+  gap: var(--resource-gap);
+}
+
+.resources-catalogue .resource-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.resources-catalogue .resource-action {
+  display: inline-block;
+  padding: 0.38rem 0.65rem;
+  border: 1px solid #9db8cb;
+  border-radius: 0.3rem;
+  background: #fff;
+  color: var(--resource-link);
+  font-size: 0.875rem;
+  font-weight: 650;
+  text-decoration: none;
+}
+
+.resources-catalogue .resource-action:hover {
+  border-color: #7aa4bd;
+  background: #f3f8fc;
+}
+
+.resources-catalogue .resource-citation {
+  margin-top: auto;
+  padding-top: 0.8rem;
+  border-top: 1px solid var(--resource-line);
+  font-size: 0.875rem;
+}
+
+.resources-catalogue .resource-citation .publication-controls {
+  margin: 0.45rem 0 0;
+}
+
+@media (min-width: 44rem) {
+  .resources-catalogue .resource-companions {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
