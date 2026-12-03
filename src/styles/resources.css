@@ -63,11 +63,6 @@
   font-weight: 650;
 }
 
-.resources-catalogue .resource-companions {
-  display: grid;
-  gap: var(--resource-gap);
-}
-
 .resources-catalogue .resource-actions {
   display: flex;
   flex-wrap: wrap;
@@ -100,10 +95,4 @@
 
 .resources-catalogue .resource-citation .publication-controls {
   margin: 0.45rem 0 0;
-}
-
-@media (min-width: 44rem) {
-  .resources-catalogue .resource-companions {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
 }
