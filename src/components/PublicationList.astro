@@ -1,7 +1,12 @@
 ---
 import type { Publication } from '../data/publications';
-interface Props { publications: Publication[]; prefix?: string; compact?: boolean; }
-const { publications, prefix = 'pub', compact = false } = Astro.props;
+interface Props {
+  publications: Publication[];
+  prefix?: string;
+  compact?: boolean;
+  highlightAuthor?: boolean;
+}
+const { publications, prefix = 'pub', compact = false, highlightAuthor = true } = Astro.props;
 
 function formatAuthor(raw: string): string {
   const marker = raw.match(/\*+$/)?.[0] ?? '';
@@ -36,7 +41,10 @@ function authors(names: string[]): string {
   {publications.map(pub => (
     <li id={`${prefix}-${pub.id}`}>
       <div class="text-justify">
-        {authors(pub.authors).split(/(Fourtassi, A\.)/).map(part => part === 'Fourtassi, A.' ? <b>{part}</b> : part)} ({pub.year}). {pub.title.replace(/\.$/, '')}.{' '}
+        {highlightAuthor
+          ? authors(pub.authors).split(/(Fourtassi, A\.)/).map(part => part === 'Fourtassi, A.' ? <b>{part}</b> : part)
+          : authors(pub.authors)
+        } ({pub.year}). {pub.title.replace(/\.$/, '')}.{' '}
         {pub.venue && <><i>{pub.venue}</i>{pub.volume && <>, <i>{pub.volume}</i></>}{pub.issue && <>({pub.issue})</>}{pub.pages && <>, {pub.pages.replace(/--/g, '–')}</>}.</>}
       </div>
       <div class="publication-controls">
